@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>祝贺您获奖！ - Apple 奖励中心</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --apple-black: #000000;
+            --apple-gray: #f5f5f7;
+            --apple-blue: #0071e3;
+            --apple-white: #ffffff;
+            --apple-card: #f5f5f7;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+        }
+        
+        body {
+            background-color: var(--apple-gray);
+            color: #1d1d1f;
+            line-height: 1.5;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0,113,227,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+            opacity: 0.5;
+        }
+        
+        /* Header Styles */
+        .header {
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .apple-logo {
+            color: var(--apple-white);
+            font-size: 24px;
+            font-weight: 500;
+        }
+        
+        .nav-links {
+            display: flex;
+            color: var(--apple-white);
+        }
+        
+        .nav-links a {
+            color: var(--apple-white);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 1;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 120px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #000046, #1c2e4a);
+            color: white;
+            overflow: hidden;
+        }
+        
+        .confetti {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background: #ffd700;
+            top: 0;
+            opacity: 0;
+        }
+        
+        @keyframes confetti-slow {
+            0% { transform: translate3d(0,0,0) rotateZ(0deg); opacity: 1; }
+            100% { transform: translate3d(25px, 105vh, 0) rotateZ(360deg); opacity: 0; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .trophy-icon {
+            font-size: 60px;
+            color: gold;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+        
+        .subheading {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        /* Notification Card */
+        .notification-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 40px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .apple-badge {
+            background: linear-gradient(45deg, #32a1ce, #0071e3);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .apple-badge i {
+            color: white;
+            font-size: 20px;
+        }
+        
+        .card-title {
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        .card-body p {
+            margin: 15px 0;
+            line-height: 1.6;
+            font-size: 17px;
+            text-align: left;
+        }
+        
+        .prize-details {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .prize-details .iphone-model {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        
+        .prize-image {
+            max-width: 280px;
+            margin: 30px auto;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+        
+        .prize-image img {
+            width: 100%;
+            border-radius: 25px;
+        }
+        
+        /* Claim Section */
+        .claim-section {
+            background-color: var(--apple-white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .step-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 50px auto 0;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 260px;
+            max-width: 320px;
+            background: var(--apple-card);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .step:hover {
+            transform: translateY(-10px);
+        }
+        
+        .step-icon {
+            font-size: 42px;
+            color: var(--apple-blue);
+            margin-bottom: 20px;
+        }
+        
+        .step h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        .step p {
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .timer {
+            background: linear-gradient(45deg, #ff2d75, #ff9a00);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            max-width: 500px;
+            margin: 40px auto;
+            font-size: 20px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255,45,117,0.3);
+        }
+        
+        .claim-button {
+            background: linear-gradient(45deg, #00c853, #0091ea);
+            color: white;
+            padding: 16px 45px;
+            font-size: 19px;
+            font-weight: 500;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,113,227,0.4);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .claim-button.disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        
+        .claim-button.disabled:hover {
+            transform: none;
+        }
+        
+        /* Apple液态玻璃按钮效果 */
+        .claim-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            transform: translate(0%, 0%);
+            transition: transform 0.5s ease;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .claim-button:hover::before {
+            transform: translate(50%, 50%);
+        }
+        
+        .claim-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 7px 25px rgba(0,113,227,0.5);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--apple-black);
+            color: #a1a1a6;
+            padding: 60px 20px 30px;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto 40px;
+        }
+        
+        .footer-links a {
+            color: #a1a1a6;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            font-size: 12px;
+            opacity: 0.7;
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+        
+        /* Media Queries */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            
+            .subheading {
+                font-size: 20px;
+            }
+            
+            .step {
+                min-width: 100%;
+            }
+            
+            .notification-card {
+                padding: 20px;
+            }
+        }
+        
+        /* ======================= 弹窗样式 - Apple液态玻璃设计 ======================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        /* 玻璃材质的底部层 */
+        .glass-backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        
+        .modal-container {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            transform: translateY(30px);
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.3),
+                0 0 0 1px rgba(255,255,255,0.05) inset;
+            
+            /* 液态玻璃光泽效果 */
+            background: radial-gradient(
+                circle at center,
+                rgba(255,255,255,0.1) 0%,
+                rgba(255,255,255,0.01) 70%
+            );
+            
+            /* 添加滚动条 */
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        /* 液态玻璃效果边框 */
+        .modal-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05), rgba(255,255,255,0.2));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-overlay.active .modal-container {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-header i {
+            font-size: 48px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+        
+        .modal-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 10px;
+        }
+        
+        .modal-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .modal-content {
+            margin-bottom: 30px;
+        }
+        
+        .share-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+        
+        .share-step {
+            text-align: center;
+            flex: 1;
+            padding: 10px;
+        }
+        
+        .share-step i {
+            font-size: 32px;
+            color: var(--apple-blue);
+            margin-bottom: 10px;
+        }
+        
+        .share-step-number {
+            display: inline-block;
+            background: rgba(0,113,227,0.8);
+            color: white;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .share-counter {
+            background: rgba(255,255,255,0.07);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .share-progress {
+            height: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .share-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00c853, #0091ea);
+            width: 0;
+            transition: width 0.5s ease;
+            border-radius: 6px;
+        }
+        
+        .share-count {
+            font-size: 16px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .share-button {
+            display: inline-block;
+            background: linear-gradient(45deg, rgba(0,113,227,0.7), rgba(0,71,171,0.7));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Apple液态玻璃按钮效果 */
+        .share-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
+            transform: translate(0%, 0%);
+            transition: transform 0.5s ease;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .share-button:hover::before {
+            transform: translate(50%, 50%);
+        }
+        
+        .share-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 7px 25px rgba(0,113,227,0.4);
+        }
+        
+        .info-form {
+            width: 100%;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.9);
+            text-align: left;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 15px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .form-control:focus {
+            border-color: var(--apple-blue);
+            background: rgba(255,255,255,0.12);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0,113,227,0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-col {
+            flex: 1;
+        }
+        
+        .submit-button {
+            background: linear-gradient(45deg, rgba(0,200,83,0.7), rgba(0,145,234,0.7));
+            color: white;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        /* Apple液态玻璃按钮效果 */
+        .submit-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
+            transform: translate(0%, 0%);
+            transition: transform 0.5s ease;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .submit-button:hover::before {
+            transform: translate(50%, 50%);
+        }
+        
+        .submit-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 7px 25px rgba(0,113,227,0.3);
+        }
+        
+        .required-label:after {
+            content: " *";
+            color: #ff1744;
+        }
+        
+        /* ======================= 成功弹窗 ======================= */
+        .success-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 100%;
+            max-width: 320px;
+            padding: 40px 30px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 24px;
+            text-align: center;
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 
+                0 15px 50px rgba(0,0,0,0.3),
+                0 0 0 1px rgba(255,255,255,0.05) inset;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            z-index: 2000;
+            
+            /* 液态玻璃光泽效果 */
+            background: radial-gradient(
+                circle at center,
+                rgba(255,255,255,0.1) 0%,
+                rgba(255,255,255,0.01) 70%
+            );
+        }
+        
+        /* 液态玻璃效果边框 */
+        .success-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05), rgba(255,255,255,0.2));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .success-container.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(0,200,83,0.15);
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 0 5px rgba(0,200,83,0.05);
+        }
+        
+        .checkmark {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+        
+        .checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 2;
+            stroke-miterlimit: 10;
+            stroke: #4CAF50;
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        
+        .checkmark__check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            stroke: white;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+        
+        @keyframes stroke {
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+        
+        .checkmark__circle_small {
+            stroke-width: 2;
+            stroke-miterlimit: 10;
+            stroke: rgba(255,255,255,0.3);
+            fill: none;
+            stroke-dasharray: 150;
+            stroke-dashoffset: 150;
+            animation: stroke-small 1.2s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        
+        @keyframes stroke-small {
+            0% { stroke-dashoffset: 150; }
+            50% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: 150; }
+        }
+        
+        .success-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 15px;
+        }
+        
+        .success-message {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .success-detail {
+            font-size: 15px;
+            color: rgba(255,255,255,0.6);
+            margin-top: 25px;
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 12px;
+        }
+        
+        .glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at center, rgba(0,200,83,0.4), transparent 70%);
+            opacity: 0.5;
+            z-index: -1;
+        }
+        
+        /* 微信验证弹窗 */
+        .wechat-modal {
+            text-align: center;
+        }
+        
+        .wechat-qr {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .wechat-qr img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .wechat-id {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+            font-size: 18px;
+        }
+        
+        .copy-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .verification-code {
+            margin: 20px 0;
+        }
+        
+        .verification-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            font-size: 16px;
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .verification-input:focus {
+            border-color: var(--apple-blue);
+            background: rgba(255,255,255,0.12);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0,113,227,0.2);
+        }
+        
+        .verification-btn {
+            background: linear-gradient(45deg, rgba(0,113,227,0.7), rgba(0,71,171,0.7));
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .verification-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,113,227,0.3);
+        }
+        
+        .error-message {
+            color: #ff6b6b;
+            margin-top: 10px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+        
+        /* 滚动条美化 */
+        .modal-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .modal-container::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+        
+        .modal-container::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+        
+        .modal-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="apple-logo">Apple</div>
+            <div class="nav-links">
+                <a href="#"><i class="fas fa-box"></i> 我的订单</a>
+                <a href="#"><i class="fas fa-gift"></i> 其他抽奖</a>
+                <a href="#"><i class="fas fa-headset"></i> 支持</a>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="confetti" id="confetti"></div>
+        <div class="hero-content">
+            <div class="trophy-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h1>恭喜您中奖了！</h1>
+            <div class="subheading">您已被选为 Apple 全球惊喜活动的幸运获奖者</div>
+            
+            <div class="notification-card">
+                <div class="card-header">
+                    <div class="apple-badge">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="card-title">官方获奖通知</div>
+                </div>
+                <div class="card-body">
+                    <p>尊敬的 Apple 用户，</p>
+                    <p>我们非常激动地通知您，在 Apple 成立48周年庆典活动中，您的账号被随机抽选为特等奖获得者！</p>
+                    
+                    <div class="prize-details">
+                        <div class="iphone-model">全新 iPhone 19 Pro Max</div>
+                        <p>• 6.9英寸全面屏 · 钛金属边框</p>
+                        <p>• A19 Bionic 芯片 · 8K电影级摄像</p>
+                        <p>• 10TB存储 · 全息投影技术</p>
+                    </div>
+                    
+                    <p>作为苹果最具创新性的产品，iPhone 19 将在未来数月内正式发售。而您将提前免费获得一部顶配版！</p>
+                    
+                    <div class="prize-image">
+                        <img src="https://static.vecteezy.com/system/resources/previews/022/507/693/non_2x/iphone-15-pro-in-titanium-blue-background-ai-generated-free-png.png" alt="iPhone 19 Pro Max">
+                    </div>
+                    
+                    <p>Apple 客户关系部将通过官方渠道联系您处理奖品发放事宜。请务必在24小时内完成信息认证以确保您的奖品。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="claim-section">
+        <h2>领取您的奖品</h2>
+        <p>请遵循以下简单步骤，我们将安排将您的 iPhone 19 寄送到您指定的地址</p>
+        
+        <div class="step-container">
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <h3>1. 验证身份</h3>
+                <p>确认您的账户信息以保护奖品安全</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fas fa-share-alt"></i>
+                </div>
+                <h3>2. 分享活动</h3>
+                <p>与亲友共享这份喜悦</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fab fa-weixin"></i>
+                </div>
+                <h3>3. 添加客服微信</h3>
+                <p>获取专属领奖指导</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>4. 提供送货地址</h3>
+                <p>我们将使用加密通道安全保存您的地址</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3>5. 等待发货</h3>
+                <p>奖品将在认证后3-5个工作日内通过DHL寄出</p>
+            </div>
+        </div>
+        
+        <div class="timer">
+            <i class="fas fa-clock"></i> 剩余领取时间: <span id="countdown">02:00</span>
+        </div>
+        
+        <button class="claim-button" id="claim-btn">立即领取我的 iPhone 19</button>
+    </section>
+    
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#" onclick="showPrivacyPolicy()">隐私政策</a>
+            <a href="#" onclick="showTerms()">使用条款</a>
+            <a href="#" onclick="showRules()">活动规则</a>
+            <a href="#" onclick="showRefund()">销售和退款</a>
+            <a href="#" onclick="showLegal()">法律信息</a>
+            <a href="#" onclick="showSitemap()">网站地图</a>
+        </div>
+        <div class="copyright">
+            Copyright © 2025 Apple Inc. 保留所有权利。Apple Park Way, Cupertino, California, USA, 95014。<br>
+            本活动由 Apple 直接举办，不会要求获奖者支付任何费用或提供信用卡信息。如遇可疑情况，请通过官网联系我们。
+        </div>
+    </footer>
+    
+    <!-- 转发分享弹窗 - 使用Apple液态玻璃设计 -->
+    <div class="modal-overlay" id="share-modal">
+        <div class="glass-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <i class="fas fa-share-alt"></i>
+                <h2 class="modal-title">恭喜！您的身份认证成功</h2>
+                <p class="modal-subtitle">为确认领奖资格，请将本活动分享给10位好友</p>
+            </div>
+            <div class="modal-content">
+                <div class="share-steps">
+                    <div class="share-step">
+                        <span class="share-step-number">1</span>
+                        <div>点击分享按钮</div>
+                    </div>
+                    <div class="share-step">
+                        <span class="share-step-number">2</span>
+                        <div>分享给好友或群聊</div>
+                    </div>
+                    <div class="share-step">
+                        <span class="share-step-number">3</span>
+                        <div>完成10次分享</div>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 12px; margin: 20px 0;">
+                    <p style="color: #ffd700; font-weight: 600; font-size: 18px;">
+                        <i class="fas fa-exclamation-circle"></i> 快去和亲友们共享这份喜悦吧！
+                    </p>
+                    <p style="margin-top: 10px; color: rgba(255,255,255,0.8);">
+                        分享后请返回本页面查看进度，完成10次分享后即可进入下一步
+                    </p>
+                </div>
+                
+                <div class="share-counter">
+                    <div class="share-count">已分享 <span id="share-count">0</span>/10 次</div>
+                    <div class="share-progress">
+                        <div class="share-progress-bar" id="share-progress-bar"></div>
+                    </div>
+                    <a href="#" class="share-button" id="share-btn">
+                        <i class="fas fa-share"></i> 立即分享
+                    </a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="font-size: 14px; color: rgba(255,255,255,0.6);">分享完成后系统将自动验证，请勿刷新页面</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 微信验证弹窗 -->
+    <div class="modal-overlay" id="wechat-modal">
+        <div class="glass-backdrop"></div>
+        <div class="modal-container wechat-modal">
+            <div class="modal-header">
+                <i class="fab fa-weixin"></i>
+                <h2 class="modal-title">添加专属客服微信</h2>
+                <p class="modal-subtitle">请添加客服微信获取验证码完成领奖流程</p>
+            </div>
+            <div class="modal-content">
+                <p style="margin-bottom: 20px; color: rgba(255,255,255,0.8);">
+                    请扫描下方二维码或复制微信号添加客服微信，获取您的专属验证码
+                </p>
+                
+                <div class="wechat-qr">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=weixin://dl/chat?13161105538" alt="微信二维码">
+                </div>
+                
+                <div class="wechat-id">
+                    <span>微信号: 13161105538</span>
+                    <button class="copy-btn" id="copy-wechat-btn">
+                        <i class="fas fa-copy"></i> 复制
+                    </button>
+                </div>
+                
+                <div class="verification-code">
+                    <input type="text" class="verification-input" id="verification-code" placeholder="请输入客服提供的验证码">
+                    <div class="error-message" id="verification-error"></div>
+                    <button class="verification-btn" id="verify-btn">验证</button>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="font-size: 14px; color: rgba(255,255,255,0.6);">
+                    添加客服微信后，请发送"领奖验证码"获取验证码
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 信息收集弹窗 - 使用Apple液态玻璃设计 -->
+    <div class="modal-overlay" id="info-modal">
+        <div class="glass-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <i class="fas fa-user-check"></i>
+                <h2 class="modal-title">填写领奖信息</h2>
+                <p class="modal-subtitle">请提供准确信息以确保iPhone 19能顺利送达</p>
+            </div>
+            <div class="modal-content">
+                <form class="info-form" id="info-form">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label class="form-label required-label">姓名</label>
+                                <input type="text" class="form-control" name="name" required placeholder="请输入您的全名">
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label class="form-label required-label">联系电话</label>
+                                <input type="tel" class="form-control" name="phone" required placeholder="请输入您的手机号码">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required-label">详细地址</label>
+                        <input type="text" class="form-control" name="address" required placeholder="省、市、区/县、街道门牌号">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label class="form-label required-label">紧急联系人</label>
+                                <input type="text" class="form-control" name="emergency_contact" required placeholder="联系人姓名">
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label class="form-label required-label">联系电话</label>
+                                <input type="tel" class="form-control" name="emergency_phone" required placeholder="联系人手机号码">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required-label">联系人关系</label>
+                        <input type="text" class="form-control" name="contact_relation" required placeholder="例如：配偶、父母等">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label class="form-label required-label">收货时间</label>
+                                <select class="form-control" name="delivery_time" required>
+                                    <option value="">请选择收货时间</option>
+                                    <option value="morning">上午 (9:00-12:00)</option>
+                                    <option value="afternoon">下午 (14:00-18:00)</option>
+                                    <option value="evening">晚上 (18:00-21:00)</option>
+                                    <option value="anytime">全天均可</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label class="form-label required-label">是否需要发票</label>
+                                <select class="form-control" name="invoice" required>
+                                    <option value="">请选择</option>
+                                    <option value="yes">是</option>
+                                    <option value="no">否</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">身份证号 (用于收货验证)</label>
+                        <input type="text" class="form-control" name="id_number" placeholder="18位身份证号码">
+                    </div>
+                    
+                    <button type="submit" class="submit-button">
+                        <i class="fas fa-paper-plane"></i> 提交领奖信息
+                    </button>
+                </form>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="font-size: 14px; color: rgba(255,255,255,0.6);">您提供的信息将严格保密，仅用于本次领奖</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 成功弹窗 -->
+    <div class="success-container" id="success-modal">
+        <div class="success-icon">
+            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                <circle class="checkmark__circle_small" cx="26" cy="26" r="25" />
+                <circle class="checkmark__circle" cx="26" cy="26" r="25" />
+                <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+            </svg>
+        </div>
+        <h3 class="success-title">提交成功！</h3>
+        <p class="success-message">您的信息已通过认证审核<br>iPhone 19将尽快安排发出</p>
+        <div class="success-detail">
+            <p><i class="fas fa-envelope"></i> 发货通知将通过短信发送至您的手机</p>
+            <p><i class="fas fa-phone"></i> 客服专员将在24小时内与您确认</p>
+        </div>
+        <div class="glow"></div>
+    </div>
+    
+    <script>
+        // 创建彩屑效果
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            const colors = ['#ffd700', '#ff6b6b', '#48dbfb', '#1dd1a1', '#ff9ff3'];
+            
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-piece';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `confetti-slow ${(Math.random() * 6 + 4)}s linear ${Math.random() * 2}s infinite`;
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confettiContainer.appendChild(confetti);
+            }
+        }
+        
+        // 倒计时计时器（2分钟）
+        let countdownInterval;
+        function updateCountdown() {
+            let minutes = 2;
+            let seconds = 0;
+            
+            const countdownElement = document.getElementById('countdown');
+            const claimButton = document.getElementById('claim-btn');
+            
+            function tick() {
+                seconds--;
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                    if (minutes < 0) {
+                        minutes = 0;
+                        seconds = 0;
+                    }
+                }
+                
+                // 格式化时间
+                const mm = minutes.toString().padStart(2, '0');
+                const ss = seconds.toString().padStart(2, '0');
+                
+                countdownElement.textContent = `${mm}:${ss}`;
+                
+                // 倒计时结束处理
+                if (minutes === 0 && seconds === 0) {
+                    clearInterval(countdownInterval);
+                    countdownElement.textContent = "00:00";
+                    claimButton.textContent = "领奖时间已结束";
+                    claimButton.classList.add('disabled');
+                    claimButton.disabled = true;
+                    
+                    // 显示倒计时结束提示
+                    alert('很遗憾，您的领奖时间已到期！');
+                }
+            }
+            
+            // 每秒更新一次
+            clearInterval(countdownInterval);
+            countdownInterval = setInterval(tick, 1000);
+            tick(); // 立即执行一次
+        }
+        
+        // 暂停倒计时
+        function pauseCountdown() {
+            clearInterval(countdownInterval);
+        }
+        
+        // 展示分享弹窗
+        function showShareModal() {
+            const modal = document.getElementById('share-modal');
+            modal.classList.add('active');
+        }
+        
+        // 展示微信验证弹窗
+        function showWechatModal() {
+            const modal = document.getElementById('wechat-modal');
+            modal.classList.add('active');
+        }
+        
+        // 展示信息收集弹窗
+        function showInfoModal() {
+            const modal = document.getElementById('info-modal');
+            modal.classList.add('active');
+        }
+        
+        // 隐藏所有弹窗
+        function hideModal() {
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.classList.remove('active');
+            });
+        }
+        
+        // 展示成功弹窗
+        function showSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.add('active');
+        }
+        
+        // 隐藏成功弹窗
+        function hideSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('active');
+        }
+        
+        // 初始化分享功能
+        function initShare() {
+            const shareBtn = document.getElementById('share-btn');
+            const shareCount = document.getElementById('share-count');
+            const progressBar = document.getElementById('share-progress-bar');
+            
+            let sharedTimes = 0;
+            
+            shareBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 模拟分享成功
+                sharedTimes++;
+                shareCount.textContent = sharedTimes;
+                progressBar.style.width = (sharedTimes * 10) + '%';
+                
+                // 添加动画效果
+                progressBar.animate(
+                    [
+                        { transform: 'scaleX(1)' },
+                        { transform: 'scaleX(1.1)', offset: 0.5 },
+                        { transform: 'scaleX(1)' }
+                    ], 
+                    { duration: 300 }
+                );
+                
+                // 分享次数达到10次后显示微信验证弹窗
+                if (sharedTimes >= 10) {
+                    // 添加加载动画
+                    shareBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 验证中...';
+                    
+                    // 延迟显示效果
+                    setTimeout(() => {
+                        hideModal();
+                        showWechatModal();
+                    }, 1000);
+                }
+            });
+        }
+        
+        // 初始化微信验证功能
+        function initWechatVerification() {
+            const copyBtn = document.getElementById('copy-wechat-btn');
+            const verifyBtn = document.getElementById('verify-btn');
+            const codeInput = document.getElementById('verification-code');
+            const errorMsg = document.getElementById('verification-error');
+            
+            // 复制微信号功能
+            copyBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                navigator.clipboard.writeText('13161105538')
+                    .then(() => {
+                        // 显示复制成功反馈
+                        const originalText = copyBtn.innerHTML;
+                        copyBtn.innerHTML = '<i class="fas fa-check"></i> 已复制';
+                        
+                        setTimeout(() => {
+                            copyBtn.innerHTML = originalText;
+                        }, 2000);
+                    })
+                    .catch(err => {
+                        console.error('复制失败:', err);
+                        errorMsg.textContent = '复制失败，请手动复制微信号';
+                    });
+            });
+            
+            // 验证码验证
+            verifyBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const code = codeInput.value.trim();
+                
+                if (!code) {
+                    errorMsg.textContent = '请输入验证码';
+                    return;
+                }
+                
+                // 验证码正确（客服验证码为114514）
+                if (code === '114514') {
+                    errorMsg.textContent = '';
+                    verifyBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 验证中...';
+                    
+                    // 模拟验证过程
+                    setTimeout(() => {
+                        hideModal();
+                        showInfoModal();
+                    }, 1000);
+                } else {
+                    errorMsg.textContent = '验证码错误，请重新输入';
+                    codeInput.value = '';
+                    codeInput.focus();
+                }
+            });
+        }
+        
+        // 表单提交处理
+        function initForm() {
+            const form = document.getElementById('info-form');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const submitBtn = form.querySelector('.submit-button');
+                const originalText = submitBtn.innerHTML;
+                
+                // 模拟表单提交过程
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 提交中...';
+                submitBtn.disabled = true;
+                
+                // 处理表单数据
+                const formData = new FormData(form);
+                const userData = Object.fromEntries(formData.entries());
+                console.log('用户提交的数据:', userData);
+                
+                // 模拟提交成功
+                setTimeout(() => {
+                    // 隐藏当前弹窗
+                    hideModal();
+                    
+                    // 展示成功动画
+                    showSuccessModal();
+                    
+                    // 暂停倒计时
+                    pauseCountdown();
+                    
+                    // 保存数据到localStorage
+                    localStorage.setItem('iphone_award_submission', JSON.stringify(userData));
+                    
+                    // 5秒后自动关闭成功弹窗
+                    setTimeout(() => {
+                        hideSuccessModal();
+                    }, 5000);
+                }, 1500);
+            });
+        }
+        
+        // 初始化所有功能
+        document.addEventListener('DOMContentLoaded', function() {
+            createConfetti();
+            updateCountdown();
+            initShare();
+            initWechatVerification();
+            initForm();
+            
+            // 点击领取按钮，显示分享弹窗
+            document.getElementById('claim-btn').addEventListener('click', function() {
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 处理中...';
+                this.disabled = true;
+                
+                // 模拟身份认证过程
+                setTimeout(() => {
+                    this.innerHTML = '认证成功！正在准备发货';
+                    this.style.background = 'linear-gradient(45deg, #00c853, #0091ea)';
+                    
+                    // 显示分享要求弹窗
+                    setTimeout(() => {
+                        showShareModal();
+                    }, 1000);
+                }, 2000);
+            });
+            
+            // 点击遮罩层关闭弹窗
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === this || e.target.classList.contains('glass-backdrop')) {
+                        hideModal();
+                    }
+                });
+            });
+            
+            // 点击成功弹窗外区域关闭
+            document.getElementById('success-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    hideSuccessModal();
+                }
+            });
+        });
+        
+        // 页脚链接点击处理
+        function showPrivacyPolicy() {
+            alert('Apple 隐私政策：我们非常重视您的隐私安全，所有个人信息都将严格保密。');
+        }
+        
+        function showTerms() {
+            alert('Apple 使用条款：请在使用我们的服务前仔细阅读使用条款。');
+        }
+        
+        function showRules() {
+            alert('活动规则：本次活动仅限中国大陆地区年满18周岁的用户参与。');
+        }
+        
+        function showRefund() {
+            alert('销售和退款政策：所有Apple产品享有14天无理由退换货服务。');
+        }
+        
+        function showLegal() {
+            alert('法律信息：本活动最终解释权归Apple Inc.所有。');
+        }
+        
+        function showSitemap() {
+            alert('网站地图：您可以访问Apple官网查看完整的网站结构。');
+        }
+    </script>
+</body>
+</html>
